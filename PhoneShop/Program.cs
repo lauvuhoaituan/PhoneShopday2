@@ -1,22 +1,14 @@
+using System.Net;
 using Microsoft.EntityFrameworkCore;
 using PhoneShop.DB;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add db to the container.
-builder.Services.AddDbContext<PhoneShopDbContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("PhoneShopConnection")));
+builder.Services.AddDbContext<PhoneShopDbContext>(o=> o.UseSqlServer(builder.Configuration.GetConnectionString("PhoneShopConnection")));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-
-// register session
-builder.Services.AddDistributedMemoryCache();
-
-builder.Services.AddSession(o => {
-    o.IdleTimeout = TimeSpan.FromSeconds(30);
-    o.Cookie.HttpOnly = true;
-    o.Cookie.IsEssential = true;
-});
 
 var app = builder.Build();
 
@@ -30,8 +22,6 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
-
-app.UseSession();
 
 app.UseAuthorization();
 
