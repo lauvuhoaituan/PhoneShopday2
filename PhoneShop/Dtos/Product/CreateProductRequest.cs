@@ -9,7 +9,7 @@ namespace PhoneShop.Dtos.Product
         [Required(ErrorMessage = "Please input Product Name")]
         public string? Name { get; set; }
         public string? Description { get; set; }
-        [Range(0, double.MaxValue, ErrorMessage = "Price must be ")]
+        [Range(0, double.MaxValue, ErrorMessage = "Price must be a non-negative value.")]
         public decimal? Price { get; set; }
         public decimal? PriceSale { get; set; }
         public IFormFile? Photo { get; set; }
